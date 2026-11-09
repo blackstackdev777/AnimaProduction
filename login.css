@@ -1,0 +1,158 @@
+
+.login-page {
+  min-height: 100vh;
+  background: #10100f;
+}
+
+.login-page .site-header {
+  position: relative;
+}
+
+.login-main {
+  min-height: calc(100vh - 86px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 60px 7%;
+  overflow: hidden;
+}
+
+.login-photo {
+  position: absolute;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85") center/cover;
+  filter: brightness(.42);
+}
+
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8,8,8,.85), rgba(8,8,8,.45));
+}
+
+.login-panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
+  padding: 45px;
+  background: rgba(17,17,15,.94);
+  border: 1px solid rgba(200,166,106,.5);
+  box-shadow: 0 20px 70px rgba(0,0,0,.4);
+}
+
+.login-back {
+  display: inline-block;
+  color: #c8a66a;
+  font-size: 11px;
+  margin-bottom: 35px;
+}
+
+.login-panel h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.login-panel h1 em {
+  color: #c8a66a;
+}
+
+.login-intro {
+  color: #aaa69d;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.login-panel form {
+  display: grid;
+  gap: 12px;
+}
+
+.login-panel label {
+  color: #e5dfd3;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.login-panel input {
+  width: 100%;
+  padding: 15px;
+  background: #22211e;
+  border: 1px solid rgba(255,255,255,.16);
+  color: white;
+  font-family: "DM Sans", sans-serif;
+  outline: none;
+}
+
+.login-panel input:focus {
+  border-color: #c8a66a;
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.login-message {
+  min-height: 18px;
+  font-size: 11px;
+}
+
+.login-message.success {
+  color: #a9d69b;
+}
+
+.login-message.error {
+  color: #ed9d91;
+}
+
+.login-footnote {
+  margin-top: 28px;
+  text-align: center;
+  color: #aaa69d;
+  font-size: 11px;
+}
+
+.login-footnote a {
+  color: #c8a66a;
+  font-weight: 700;
+}
+
+.login-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 25px;
+  left: 7%;
+  color: white;
+}
+
+.login-caption span {
+  color: #c8a66a;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.login-caption p {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  margin-top: 7px;
+}
+
+@media(max-width: 600px) {
+  .login-main {
+    min-height: calc(100vh - 72px);
+    padding: 35px 5% 110px;
+  }
+
+  .login-panel {
+    padding: 30px 23px;
+  }
+
+  .login-panel h1 {
+    font-size: 39px;
+  }
+}

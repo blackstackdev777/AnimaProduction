@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyçu | AnimaProduction</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">A<span>.</span></span>
+    <span class="brand-name">ANIMA<small>PRODUCTION</small></span>
+  </a>
+  <a class="header-cta" href="index.html">Kthehu në ballinë ↗</a>
+</header>
+
+<main class="login-main">
+  <div class="login-photo"></div>
+  <div class="login-overlay"></div>
+
+  <section class="login-panel">
+    <a class="login-back" href="index.html">← Kthehu te faqja kryesore</a>
+
+    <p class="section-kicker">MIRË SE U KTHYET</p>
+    <h1>Momentet tuaja,<br><em>në një vend.</em></h1>
+    <p class="login-intro">Kyçuni në llogarinë tuaj AnimaProduction.</p>
+
+    <form id="loginForm">
+      <label for="email">Email adresa</label>
+      <input id="email" type="email" placeholder="email@example.com" required>
+
+      <label for="password">Fjalëkalimi</label>
+      <input id="password" type="password" placeholder="Fjalëkalimi" required>
+
+      <button class="btn btn-gold login-submit" type="submit">
+        Kyçu në llogari <span>↗</span>
+      </button>
+
+      <p id="loginMessage" class="login-message"></p>
+    </form>
+
+    <p class="login-footnote">
+      Ende nuk keni llogari?
+      <a href="index.html#contact">Na kontaktoni</a>
+    </p>
+  </section>
+
+  <div class="login-caption">
+    <span>FILM • FOTO • HISTORI TË VËRTETA</span>
+    <p>Çdo moment meriton të ruhet.</p>
+  </div>
+</main>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("loginMessage");
+
+  if (email === "demo@animaproduction.com" && password === "Anima2026!") {
+    message.textContent = "Kyçja u krye me sukses!";
+    message.className = "login-message success";
+
+    setTimeout(function() {
+      window.location.href = "index.html";
+    }, 1000);
+  } else {
+    message.textContent = "Email ose fjalëkalim i pasaktë!";
+    message.className = "login-message error";
+  }
+});
+</script>
+
+</body>
+</html>
