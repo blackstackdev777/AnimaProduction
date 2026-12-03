@@ -23,7 +23,7 @@
       <a href="#portfolio">Projektet</a>
       <a href="#contact">Kontakt</a>
     </nav>
-    <a class="header-cta" href="#contact">Flasim për eventin tuaj <span>↗</span></a>
+    <a class="header-cta contact-link" href="#contact" data-contact-event="Tjetër">Flasim për eventin tuaj <span>↗</span></a>
     <button class="menu-toggle" aria-label="Hap menynë" aria-expanded="false">☰</button>
   </header>
 
@@ -51,7 +51,7 @@
         <h2>Ju e jetoni momentin.<br><em>Ne kujdesemi ta ruajmë.</em></h2>
         <div class="intro-bottom">
           <p>Jemi ekipi pas kamerës në ditët që doni t’i mbani mend. Punojmë me kujdes, pa ju prishur momentin, dhe i kushtojmë vëmendje atyre detajeve të vogla që shpesh bëhen kujtimet më të bukura.</p>
-          <a class="text-link" href="#contact">Na tregoni çfarë keni në mendje <span>↗</span></a>
+          <a class="text-link contact-link" href="#contact" data-contact-event="Tjetër">Na tregoni çfarë keni në mendje <span>↗</span></a>
         </div>
       </div>
       <div class="intro-number">A<span>.</span></div>
@@ -64,16 +64,16 @@
       </div>
       <div class="service-grid">
         <article class="service-card service-wedding">
-          <div class="service-number">01</div><div class="service-info"><h3>Dasma & fejesa</h3><p>Vështrimet, përqafimet dhe gjithë gëzimi i ditës suaj.</p><a href="#contact">Flasim për dasmën <span>↗</span></a></div>
+          <div class="service-number">01</div><div class="service-info"><h3>Dasma & fejesa</h3><p>Vështrimet, përqafimet dhe gjithë gëzimi i ditës suaj.</p><a class="contact-link" href="#contact" data-contact-event="Dasmë / Fejesë">Flasim për dasmën <span>↗</span></a></div>
         </article>
         <article class="service-card service-events">
-          <div class="service-number">02</div><div class="service-info"><h3>Evente & koncerte</h3><p>Publiku, muzika dhe atmosfera që e bëjnë natën tuaj të veçantë.</p><a href="#contact">Flasim për eventin <span>↗</span></a></div>
+          <div class="service-number">02</div><div class="service-info"><h3>Evente & koncerte</h3><p>Publiku, muzika dhe atmosfera që e bëjnë natën tuaj të veçantë.</p><a class="contact-link" href="#contact" data-contact-event="Event / Koncert">Flasim për eventin <span>↗</span></a></div>
         </article>
         <article class="service-card service-commercial">
-          <div class="service-number">03</div><div class="service-info"><h3>Reklama & biznese</h3><p>Video që tregojnë qartë kush jeni dhe çfarë ofroni.</p><a href="#contact">Flasim për idenë <span>↗</span></a></div>
+          <div class="service-number">03</div><div class="service-info"><h3>Reklama & biznese</h3><p>Video që tregojnë qartë kush jeni dhe çfarë ofroni.</p><a class="contact-link" href="#contact" data-contact-event="Reklamë / Biznes">Flasim për idenë <span>↗</span></a></div>
         </article>
         <article class="service-card service-portrait">
-          <div class="service-number">04</div><div class="service-info"><h3>Fotografi & portrete</h3><p>Foto natyrale, ku ju dhe njerëzit tuaj ndiheni vetvetja.</p><a href="#contact">Flasim për fotografitë <span>↗</span></a></div>
+          <div class="service-number">04</div><div class="service-info"><h3>Fotografi & portrete</h3><p>Foto natyrale, ku ju dhe njerëzit tuaj ndiheni vetvetja.</p><a class="contact-link" href="#contact" data-contact-event="Fotografi">Flasim për fotografitë <span>↗</span></a></div>
         </article>
       </div>
     </section>
@@ -84,11 +84,22 @@
         <p class="heading-note">Këto fotografi janë ilustruese. Për projektin tuaj, na tregoni çfarë po planifikoni dhe çfarë momentesh doni të mbani mend.</p>
       </div>
       <div class="portfolio-grid">
-        <a class="work work-large" href="#contact"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85" alt="Çift duke festuar dasmën"><span class="work-caption"><small>DASMA</small><strong>Një ditë plot emocione</strong></span><span class="work-arrow">↗</span></a>
-        <a class="work" href="#contact"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=85" alt="Koncert me publik"><span class="work-caption"><small>KONCERT</small><strong>Kur publiku këndon bashkë</strong></span><span class="work-arrow">↗</span></a>
-        <a class="work" href="#contact"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85" alt="Event me drita dhe dekor"><span class="work-caption"><small>EVENT</small><strong>Një mbrëmje për t’u kujtuar</strong></span><span class="work-arrow">↗</span></a>
+        <button class="work work-large" type="button" data-title="Një ditë plot emocione" data-category="DASMA" data-description="Foto ilustruese për ceremonitë dhe festat familjare." data-image="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85" data-contact-event="Dasmë / Fejesë" aria-label="Shiko projektin: Një ditë plot emocione"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85" alt=""><span class="work-caption"><small>DASMA</small><strong>Një ditë plot emocione</strong></span><span class="work-arrow" aria-hidden="true">↗</span></button>
+        <button class="work" type="button" data-title="Kur publiku këndon bashkë" data-category="KONCERT" data-description="Foto ilustruese nga një koncert dhe atmosfera e publikut." data-image="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85" data-contact-event="Event / Koncert" aria-label="Shiko projektin: Kur publiku këndon bashkë"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=85" alt=""><span class="work-caption"><small>KONCERT</small><strong>Kur publiku këndon bashkë</strong></span><span class="work-arrow" aria-hidden="true">↗</span></button>
+        <button class="work" type="button" data-title="Një mbrëmje për t’u kujtuar" data-category="EVENT" data-description="Foto ilustruese nga një event me drita dhe dekor." data-image="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=85" data-contact-event="Event / Koncert" aria-label="Shiko projektin: Një mbrëmje për t’u kujtuar"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85" alt=""><span class="work-caption"><small>EVENT</small><strong>Një mbrëmje për t’u kujtuar</strong></span><span class="work-arrow" aria-hidden="true">↗</span></button>
       </div>
     </section>
+
+    <dialog class="work-dialog" id="workDialog" aria-labelledby="workDialogTitle">
+      <button class="work-dialog-close" type="button" aria-label="Mbyll pamjen">×</button>
+      <img class="work-dialog-image" id="workDialogImage" alt="">
+      <div class="work-dialog-content">
+        <p class="section-kicker" id="workDialogCategory"></p>
+        <h2 id="workDialogTitle"></h2>
+        <p id="workDialogDescription"></p>
+        <a class="btn btn-gold contact-link" id="workDialogContact" href="#contact">Flasim për një projekt të ngjashëm <span>↗</span></a>
+      </div>
+    </dialog>
 
     <section class="quote-section">
       <div class="quote-mark">“</div>
@@ -128,6 +139,49 @@
       nav.classList.remove('nav-open');
       toggle.setAttribute('aria-expanded', 'false');
     }));
+
+    const contactForm = document.getElementById('contactForm');
+    const contactSection = document.getElementById('contact');
+    const workDialog = document.getElementById('workDialog');
+    const workDialogImage = document.getElementById('workDialogImage');
+    const workDialogCategory = document.getElementById('workDialogCategory');
+    const workDialogTitle = document.getElementById('workDialogTitle');
+    const workDialogDescription = document.getElementById('workDialogDescription');
+    const workDialogContact = document.getElementById('workDialogContact');
+
+    function openContact(eventName) {
+      if (eventName) contactForm.elements.event.value = eventName;
+      if (workDialog.open) workDialog.close();
+      nav.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(() => contactForm.elements.name.focus({ preventScroll: true }), 450);
+    }
+
+    document.querySelectorAll('.contact-link').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        openContact(link.dataset.contactEvent);
+      });
+    });
+
+    document.querySelectorAll('.work').forEach(work => {
+      work.addEventListener('click', () => {
+        workDialogImage.src = work.dataset.image;
+        workDialogImage.alt = work.dataset.title;
+        workDialogCategory.textContent = work.dataset.category;
+        workDialogTitle.textContent = work.dataset.title;
+        workDialogDescription.textContent = work.dataset.description;
+        workDialogContact.dataset.contactEvent = work.dataset.contactEvent;
+        workDialog.showModal();
+      });
+    });
+
+    document.querySelector('.work-dialog-close').addEventListener('click', () => workDialog.close());
+    workDialog.addEventListener('click', event => {
+      if (event.target === workDialog) workDialog.close();
+    });
+
     document.getElementById('contactForm').addEventListener('submit', event => {
       event.preventDefault();
       const form = event.target;
