@@ -119,6 +119,14 @@
         <label for="message">Çfarë duhet të dimë?</label><textarea id="message" name="message" rows="3" placeholder="Nëse i dini, na shkruani datën, vendin dhe disa detaje..."></textarea>
         <button class="btn btn-gold submit-btn" type="submit">Dërgo mesazhin <span>↗</span></button>
         <p class="form-note" id="formNote" aria-live="polite">Mesazhi do të dërgohet direkt te ekipi.</p>
+        <div class="contact-success" id="contactSuccess" role="status" aria-live="polite" hidden>
+          <span class="contact-success-icon" aria-hidden="true">✓</span>
+          <p class="section-kicker">KËRKESA U DËRGUA</p>
+          <h3 id="contactSuccessTitle" tabindex="-1"></h3>
+          <p class="contact-success-copy">Faleminderit që na zgjodhët. Ekipi ynë do t’i shqyrtojë detajet dhe do t’ju kontaktojë në emailin që keni dhënë.</p>
+          <p class="contact-success-event">Lloji i eventit: <strong id="contactSuccessEvent"></strong></p>
+          <button class="contact-success-again" id="contactAgain" type="button">Dërgo një kërkesë tjetër</button>
+        </div>
       </form>
     </section>
   </main>
@@ -186,8 +194,11 @@
       event.preventDefault();
       const form = event.target;
       const note = document.getElementById('formNote');
+      const submitButton = form.querySelector('.submit-btn');
       const name = form.elements.name.value.trim();
+      const eventType = form.elements.event.value;
       note.textContent = `Po dërgohet mesazhi, ${name}...`;
+      submitButton.disabled = true;
 
       fetch(form.action, {
         method: 'POST',
@@ -199,12 +210,29 @@
           return response.json();
         })
         .then(() => {
-          note.textContent = `Faleminderit, ${name}! Mesazhi u dërgua me sukses.`;
+          const success = document.getElementById('contactSuccess');
+          const successTitle = document.getElementById('contactSuccessTitle');
+          document.getElementById('contactSuccessEvent').textContent = eventType;
+          successTitle.textContent = `Faleminderit, ${name}!`;
+          success.hidden = false;
+          form.classList.add('is-success');
+          note.textContent = 'Mesazhi do të dërgohet direkt te ekipi.';
+          submitButton.disabled = false;
           form.reset();
+          successTitle.focus({ preventScroll: true });
         })
         .catch(() => {
           note.textContent = 'Mesazhi nuk u dërgua. Ju lutem provoni përsëri.';
+          submitButton.disabled = false;
         });
+    });
+
+    document.getElementById('contactAgain').addEventListener('click', () => {
+      const form = document.getElementById('contactForm');
+      document.getElementById('contactSuccess').hidden = true;
+      form.classList.remove('is-success');
+      document.getElementById('formNote').textContent = 'Mesazhi do të dërgohet direkt te ekipi.';
+      form.elements.name.focus({ preventScroll: true });
     });
   </script>
 </body>
