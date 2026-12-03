@@ -127,7 +127,9 @@
     }));
     document.getElementById('contactForm').addEventListener('submit', event => {
       event.preventDefault();
-      document.getElementById('formNote').textContent = 'Faleminderit! Ky formular është demonstrues dhe mesazhi nuk u dërgua.';
+      const name = document.getElementById('name').value.trim();
+      document.getElementById('formNote').textContent =
+        `Faleminderit, ${name}! Formulari u pranua në mënyrë demonstruese, por mesazhi nuk u dërgua.`;
       event.target.reset();
     });
   </script>
