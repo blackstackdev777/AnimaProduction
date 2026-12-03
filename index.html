@@ -104,7 +104,7 @@
         <label for="event">Për çfarë rasti bëhet fjalë?</label><select id="event" name="event" required><option value="">Zgjidhni një mundësi</option><option>Dasmë / Fejesë</option><option>Event / Koncert</option><option>Reklamë / Biznes</option><option>Fotografi</option><option>Tjetër</option></select>
         <label for="message">Çfarë duhet të dimë?</label><textarea id="message" name="message" rows="3" placeholder="Nëse i dini, na shkruani datën, vendin dhe disa detaje..."></textarea>
         <button class="btn btn-gold submit-btn" type="submit">Dërgo mesazhin <span>↗</span></button>
-        <p class="form-note" id="formNote" aria-live="polite">Formulari është vetëm demonstrues dhe nuk dërgon email.</p>
+        <p class="form-note" id="formNote" aria-live="polite">Pas dërgimit do të hapet aplikacioni juaj i email-it.</p>
       </form>
     </section>
   </main>
@@ -127,9 +127,19 @@
     }));
     document.getElementById('contactForm').addEventListener('submit', event => {
       event.preventDefault();
-      const name = document.getElementById('name').value.trim();
+      const form = event.target;
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const eventType = form.elements.event.value;
+      const message = form.elements.message.value.trim();
+      const subject = encodeURIComponent(`Mesazh nga website: ${eventType}`);
+      const body = encodeURIComponent(
+        `Emri: ${name}\nEmail: ${email}\nRasti: ${eventType}\n\nMesazhi:\n${message}`
+      );
+
       document.getElementById('formNote').textContent =
-        `Faleminderit, ${name}! Formulari u pranua në mënyrë demonstruese, por mesazhi nuk u dërgua.`;
+        `Faleminderit, ${name}! Emaili po përgatitet për dërgim.`;
+      window.location.href = `mailto:erzaterholli2@gmail.com?subject=${subject}&body=${body}`;
       event.target.reset();
     });
   </script>
